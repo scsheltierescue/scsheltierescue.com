@@ -44,9 +44,6 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
 
-      - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
-
       - name: Cache ESLint results
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
@@ -78,6 +75,9 @@ jobs:
             '${{ github.workspace }}/dist/**/*.html'
           fail: true
           jobSummary: true
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
 
       - name: Run Browser Smoke Tests
         run: pnpm test:e2e
