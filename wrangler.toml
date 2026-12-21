@@ -3,5 +3,5 @@ pages_build_output_dir = "./dist"
 
 [vars]
 NODE_VERSION = "24.24.0"
-PNPM_VERSION = "12.29.0"
+PNPM_VERSION = "12.30.1"
 SKIP_DEPENDENCY_INSTALL = "1"
