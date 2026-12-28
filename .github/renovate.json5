@@ -4,51 +4,54 @@
     "config:recommended",
     ":semanticCommits",
     ":dependencyDashboard",
-    "group:allNonMajor",
     "helpers:pinGitHubActionDigests"
   ],
   "timezone": "America/New_York",
   "rangeStrategy": "bump",
   "rebaseWhen": "behind-base-branch",
   "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
   "schedule": ["before 6am on monday"],
   "prConcurrentLimit": 5,
   "prHourlyLimit": 2,
   "ignoreUnstable": true,
   "rollbackPrs": true,
-  "lockFileMaintenance": {"enabled": true, "automerge": true},
+  "automerge": false,
+  "automergeType": "pr",
+  "ignoreTests": false,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": false,
+    "schedule": ["before 6am on monday"]
+  },
   "vulnerabilityAlerts": {
     "enabled": true,
     "labels": ["dependencies", "security"],
-    "prCreation": "immediate"
+    "prCreation": "immediate",
+    "automerge": false
   },
   "ignoreDeps": ["node"],
   "packageRules": [
     {
-      "matchPackageNames": ["pnpm"],
-      "matchManagers": ["npm", "custom.regex"],
-      "groupName": "pnpm version (everywhere)",
-      "labels": ["dependencies", "renovate", "pnpm"],
-      "automerge": false,
-      "rangeStrategy": "replace"
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["dependencies", "optionalDependencies"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "matchPackageNames": ["!pnpm"],
+      "groupName": "production dependencies (non-major)",
+      "automerge": false
     },
-    {"matchPackageNames": ["node"], "enabled": false},
     {
+      "matchManagers": ["npm"],
       "matchDepTypes": ["devDependencies"],
       "matchUpdateTypes": ["patch", "minor"],
       "matchPackageNames": ["!pnpm"],
+      "groupName": "development dependencies (non-major)",
       "automerge": true
     },
     {
       "matchUpdateTypes": ["major"],
       "minimumReleaseAge": "7 days",
       "automerge": false
-    },
-    {"matchPackageNames": ["/^@types//"], "minimumReleaseAge": "24 hours"},
-    {
-      "matchPackageNames": ["@types/node"],
-      "matchUpdateTypes": ["patch", "minor"],
-      "automerge": true
     },
     {
       "matchPackageNames": ["@types/node"],
@@ -59,17 +62,21 @@
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["patch", "minor"],
       "groupName": "github-actions (non-major)",
-      "matchPackageNames": ["!pnpm"],
-      "automerge": true,
-      "automergeType": "pr",
-      "ignoreTests": true
+      "automerge": true
     },
     {
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["major"],
       "groupName": "github-actions (major)",
-      "matchPackageNames": ["!pnpm"],
       "automerge": false
+    },
+    {
+      "matchPackageNames": ["pnpm"],
+      "matchManagers": ["npm", "custom.regex"],
+      "groupName": "pnpm version (everywhere)",
+      "labels": ["dependencies", "renovate", "pnpm"],
+      "automerge": false,
+      "rangeStrategy": "replace"
     }
   ],
   "customManagers": [
@@ -84,7 +91,10 @@
       "versioningTemplate": "semver"
     }
   ],
-  "labels": ["dependencies", "renovate"],
+  "labels": [
+    "dependencies",
+    "renovate"
+  ],
   "semanticCommitType": "chore",
   "semanticCommitScope": "deps"
 }
