@@ -3,7 +3,11 @@ import 'src/styles/global.css';
 
 import { Icon } from 'astro-icon/components';
 
-const year: number = (new Date()).getFullYear();
+// Keep a readable fallback in the static HTML when JavaScript is unavailable.
+const year = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York',
+  year: 'numeric',
+}).format(new Date());
 ---
 
 <footer class="main-footer overflow-hidden relative bg-zinc-800 text-white">
@@ -33,6 +37,23 @@ const year: number = (new Date()).getFullYear();
     <small>&copy; <span id="currentYear">{year}</span> South Carolina Sheltie Rescue</small>
   </section>
 </footer>
+
+<script>
+  function updateFooterYear() {
+    const year = document.getElementById('currentYear');
+
+    if (year) {
+      year.textContent = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York',
+        year: 'numeric',
+      }).format(new Date());
+    }
+  }
+
+  updateFooterYear();
+  document.addEventListener('astro:after-swap', updateFooterYear);
+  window.addEventListener('pageshow', updateFooterYear);
+</script>
 
 <style>
   .main-footer {
