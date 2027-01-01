@@ -3,7 +3,11 @@ import 'src/styles/global.css';
 
 import { Icon } from 'astro-icon/components';
 
-const year: number = (new Date()).getFullYear();
+// Use South Carolina's calendar year when building the static site.
+const year = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York',
+  year: 'numeric',
+}).format(new Date());
 ---
 
 <footer class="main-footer overflow-hidden relative bg-zinc-800 text-white">
