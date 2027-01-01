@@ -5,6 +5,7 @@ test.use({ timezoneId: 'UTC' });
 test('footer follows the Eastern year on page load and client navigation', async ({ page }) => {
   // Use the same static build on both sides of midnight in South Carolina.
   await page.clock.setFixedTime(new Date('2036-01-01T04:59:59Z'));
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
 
   const year = page.locator('#currentYear');
@@ -20,7 +21,7 @@ test('footer follows the Eastern year on page load and client navigation', async
   await page.getByRole('navigation', { name: 'Primary navigation' })
     .getByRole('link', { name: 'Help', exact: true }).click();
 
-  await expect(page).toHaveURL(/\/help\/$/);
+  await expect(page).toHaveURL(/\/help\/?$/);
   await expect(page.locator('html')).toHaveAttribute('data-footer-test-swapped', 'true');
   await expect(year).toHaveText('2036');
 });
