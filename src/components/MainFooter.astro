@@ -3,7 +3,7 @@ import 'src/styles/global.css';
 
 import { Icon } from 'astro-icon/components';
 
-// Keep a readable fallback in the static HTML when JavaScript is unavailable.
+// Use South Carolina's calendar year when building the static site.
 const year = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/New_York',
   year: 'numeric',
@@ -37,23 +37,6 @@ const year = new Intl.DateTimeFormat('en-US', {
     <small>&copy; <span id="currentYear">{year}</span> South Carolina Sheltie Rescue</small>
   </section>
 </footer>
-
-<script>
-  function updateFooterYear() {
-    const year = document.getElementById('currentYear');
-
-    if (year) {
-      year.textContent = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/New_York',
-        year: 'numeric',
-      }).format(new Date());
-    }
-  }
-
-  updateFooterYear();
-  document.addEventListener('astro:after-swap', updateFooterYear);
-  window.addEventListener('pageshow', updateFooterYear);
-</script>
 
 <style>
   .main-footer {
